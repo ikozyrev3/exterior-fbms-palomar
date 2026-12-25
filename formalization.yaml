@@ -29,11 +29,11 @@ project:
     types of embedded surfaces (which also uses a theorem of Mazet and Mendes
     for one end), and any claim about index, nondegeneracy or symmetry.
   authors:
-    - "Igor Kozyrev"
+    - name: "Igor Kozyrev"
+      orcid: "0009-0001-9099-7320"
   responsible_maintainers:
-    - "Igor Kozyrev"
-  orcid:
-    "Igor Kozyrev": "0009-0001-9099-7320"
+    - name: "Igor Kozyrev"
+      orcid: "0009-0001-9099-7320"
   license: Apache-2.0
 
 classification:
