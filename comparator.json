@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SteklovLean.Palomar.Realization.Challenge",
+  "solution_module": "SteklovLean.Palomar.Realization.Solution",
+  "theorem_names": [
+    "RealizationChallenge.main_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

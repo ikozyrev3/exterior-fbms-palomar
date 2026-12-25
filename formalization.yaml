@@ -1,0 +1,115 @@
+version: v0.4
+
+project:
+  name: "Exterior free-boundary minimal surfaces of every topological type with at least two ends"
+  description: |
+    A Lean 4 / Mathlib formalization of the main theorem of I. Kozyrev,
+    "Exterior free-boundary minimal surfaces of every topological type with at
+    least two ends" (arXiv:2610.18832).
+
+    An exterior free-boundary minimal surface is a minimal surface in the
+    closed exterior of the open unit ball of R^3 whose boundary lies on the
+    unit sphere and meets it orthogonally. The theorem states that for all
+    integers l >= 2, b >= 1 and g >= 0 there is a connected, orientable,
+    properly embedded surface of this kind with l ends, b boundary components
+    and genus g. Its total curvature is finite, and its ends are parallel
+    catenoidal ends of multiplicity one.
+
+    The statement uses only Mathlib. The surface is a smooth manifold with
+    boundary with a smooth, proper, injective immersion. Its type is read on a
+    conformal compactification: a compact surface with b boundary circles from
+    which l interior points are removed. The genus is defined by the first
+    rational homology of the closed surface obtained by gluing disks to the
+    boundary circles. The l ends are disjoint, exhaust the complement of a
+    compact set, and are graphs of functions mu log r + zeta + O(1/r) with
+    mu different from 0. The theorem has no further hypotheses.
+
+    Not part of the formal statement: the description of the two gluing
+    constructions and of their limits, the classification of the topological
+    types of embedded surfaces (which also uses a theorem of Mazet and Mendes
+    for one end), and any claim about index, nondegeneracy or symmetry.
+  authors:
+    - "Igor Kozyrev"
+  responsible_maintainers:
+    - "Igor Kozyrev"
+  orcid:
+    "Igor Kozyrev": "0009-0001-9099-7320"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DG, math.AP]
+  msc2020: [53A10, 49Q05, 53C42]
+
+sources:
+  - title: "Exterior free-boundary minimal surfaces of every topological type with at least two ends"
+    type: paper
+    authors: ["Igor Kozyrev"]
+    id: "arXiv:2610.18832"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Formalizes Theorem A (thm:main) in full. The definitions follow the
+      definitions of an exterior free-boundary minimal surface and of its type
+      in the paper. The theorems on the two constructions and the
+      classification corollary are not part of the entry.
+  - title: "Steklov Spectra on Non-Compact Exterior Free-Boundary Minimal Surfaces"
+    type: paper
+    authors: ["Igor Kozyrev"]
+    id: "arXiv:2609.29318"
+    relationship: background
+    note: "Spectral theory of exterior free-boundary minimal surfaces, which motivated the existence question."
+
+related_formalizations:
+  - id: "https://github.com/ikozyrev3/steklov-paper1-palomar"
+    relationship: builds-on
+    note: >-
+      Formalization of arXiv:2609.29318 by the same author, registered as
+      PALOMAR-2026-12-20-000002. Both repositories are slices of one library
+      and share some of its modules. The theorems are different.
+
+scope:
+  formalized:
+    - "RealizationChallenge.main_theorem"
+  exclusions:
+    - "The theorems on stacking and doubling: families in the bridge size, their limits, number and position of the bridges."
+    - "The classification corollary, including the case of one end."
+    - "Morse index, nondegeneracy, symmetries and uniqueness of the surfaces."
+  hypotheses_notes:
+    - "The only hypotheses are l >= 2 and b >= 1. The ambient space carries its Borel sigma-algebra, which is given as an instance argument."
+    - "Embedded means injective and proper as a map into the closed exterior of the open unit ball."
+    - "The genus is half the dimension of the first rational homology of the closed surface with disks glued to the boundary circles."
+    - "The isometry that brings an end to graph form may reverse orientation."
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Codex CLI (GPT-6.3-astra) on a dedicated server, November to December 2026"
+      notes: >-
+        Wrote a large part of the library, in particular the finite-dimensional
+        and geometric part of the construction, from goal documents.
+    - method: agent
+      tool_setup: "Anthropic Claude Code (Claude Opus 5.5 and Opus 5.6; for a few hours Claude Fable 5.2) on the same server, December 2026"
+      notes: >-
+        Wrote the rest of the library, in particular the linear and nonlinear
+        analysis, the embeddedness, the topology and the final assembly, and
+        the Challenge, the Solution and the generator of this slice.
+    - method: agent
+      tool_setup: "Anthropic Claude Code, separate coordinating session"
+      notes: >-
+        Goal documents, comparison of the Lean statements with the paper, and
+        repeated runs of the export, the comparator and an independent kernel.
+    - method: manual
+      notes: >-
+        The author directed the work, chose the scope and approved the
+        statement of the Challenge, including the change of the class of the
+        immersion from C^2 to smooth. AI systems were also used substantially
+        in the preparation of the paper; see the statement in the paper.
+
+review:
+  status: "agent-reviewed statement, approved by the author; kernel-checked proof"
+  notes: >-
+    Two agents compared the Challenge with the definitions and the main theorem
+    of the paper, field by field, including the one-sided derivatives at the
+    boundary. The proof is accepted by the Lean kernel through lake comparator
+    and by con-ron, con-leche and NanoDa.
